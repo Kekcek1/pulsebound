@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Pulsebound promo art</title>
+<style>
+  html, body { margin: 0; background: #000; }
+  body { font-family: "Segoe UI", "SF Pro Display", system-ui, sans-serif; }
+  .art { position: relative; overflow: hidden; background: #050814; }
+  .art canvas { display: block; width: 100%; height: 100%; }
+  .copy { position: absolute; z-index: 2; }
+  .wordmark {
+    font-family: "Segoe UI", "SF Pro Display", system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    background: linear-gradient(105deg, #efffff 0%, #9ff7ff 28%, #7fa6ff 52%, #c492ff 76%, #ff9ccd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 8px 36px rgba(87, 245, 255, 0.2));
+    margin: 0;
+  }
+  .tagline {
+    color: #aab8dc;
+    text-transform: uppercase;
+    letter-spacing: 0.38em;
+    font-weight: 600;
+    margin-top: 16px;
+  }
+  .sub {
+    color: #7f8eb3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .glowline { position: absolute; z-index: 2; height: 2px; background: linear-gradient(90deg, transparent, rgba(87,245,255,.8), rgba(255,92,174,.65), transparent); }
+  #icon { width: 512px; height: 512px; }
+  #cover { width: 800px; height: 470px; display: none; }
+  #hero { width: 1560px; height: 520px; display: none; }
+  #icon .copy { display: none; }
+  #cover .copy { left: 54px; top: 132px; width: 460px; }
+  #cover .wordmark { font-size: 74px; }
+  #cover .tagline { font-size: 11px; letter-spacing: .38em; }
+  #cover .sub { font-size: 10px; margin-top: 120px; }
+  #cover .glowline { left: 55px; top: 300px; width: 380px; }
+  #hero .copy { left: 96px; top: 142px; width: 900px; }
+  #hero .wordmark { font-size: 112px; }
+  #hero .tagline { font-size: 16px; letter-spacing: .42em; }
+  #hero .sub { font-size: 13px; margin-top: 138px; }
+  #hero .glowline { left: 98px; top: 320px; width: 640px; }
+</style>
+</head>
+<body>
+<div id="icon" class="art"><canvas width="512" height="512"></canvas></div>
+<div id="cover" class="art">
+  <canvas width="800" height="470"></canvas>
+  <div class="copy">
+    <h1 class="wordmark">Pulsebound</h1>
+    <div class="tagline">Бесконечная орбита</div>
+    <div class="glowline"></div>
+    <div class="sub">Одна кнопка · бесконечный космос</div>
+  </div>
+</div>
+<div id="hero" class="art">
+  <canvas width="1560" height="520"></canvas>
+  <div class="copy">
+    <h1 class="wordmark">Pulsebound</h1>
+    <div class="tagline">Бесконечная орбита</div>
+    <div class="glowline"></div>
+    <div class="sub">Одна кнопка · бесконечный космос</div>
+  </div>
+</div>
+<script>
+(function () {
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = Math.imul(s ^ (s >>> 15), 1 | s);
+      s ^= s + Math.imul(s ^ (s >>> 7), 61 | s) ^ s;
+      return ((s ^ (s >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function drawScene(canvas, variant) {
+    var W = canvas.width, H = canvas.height;
+    var ctx = canvas.getContext('2d');
+    var rnd = rng(variant === 'icon' ? 9301 : (variant === 'cover' ? 771 : 1753));
+    var cx = variant === 'icon' ? W * 0.56 : W * 0.71;
+    var cy = variant === 'icon' ? H * 0.5 : H * 0.52;
+    var R = variant === 'icon' ? W * 0.33 : H * (variant === 'hero' ? 0.41 : 0.4);
+    var Rin = R * 0.66;
+
+    var bg = ctx.createLinearGradient(0, 0, W * 0.5, H);
+    bg.addColorStop(0, '#04050f');
+    bg.addColorStop(0.55, '#090d22');
+    bg.addColorStop(1, '#060311');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var blobs = [
+      { x: W * 0.18, y: H * 0.15, r: Math.max(W, H) * 0.55, c: '#1b2a68', a: 0.28 },
+      { x: W * 0.82, y: H * 0.72, r: Math.max(W, H) * 0.5, c: '#3a1466', a: 0.25 },
+      { x: cx, y: cy, r: R * 1.6, c: '#57f5ff', a: 0.08 }
+    ];
+    blobs.forEach(function (b) {
+      var g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      g.addColorStop(0, 'rgba(' + (b.c === '#1b2a68' ? '27,42,104' : (b.c === '#3a1466' ? '58,20,102' : '87,245,255')) + ',' + b.a + ')');
+      g.addColorStop(0.55, 'rgba(20,28,66,' + (b.a * 0.25) + ')');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    });
+
+    var stars = 220;
+    for (var i = 0; i < stars; i++) {
+      var x = rnd() * W, y = rnd() * H;
+      var a = 0.18 + rnd() * 0.7;
+      var s = 0.5 + rnd() * 1.8;
+      ctx.fillStyle = 'rgba(220,240,255,' + a + ')';
+      ctx.beginPath();
+      ctx.arc(x, y, s * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+      if (rnd() > 0.93) {
+        ctx.strokeStyle = 'rgba(200,240,255,' + a * 0.55 + ')';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(x - 7, y); ctx.lineTo(x + 7, y);
+        ctx.moveTo(x, y - 7); ctx.lineTo(x, y + 7);
+        ctx.stroke();
+      }
+    }
+
+    // Faint orbital geometry.
+    ctx.strokeStyle = 'rgba(120,170,255,0.08)';
+    ctx.lineWidth = 1;
+    for (var j = 1; j <= 4; j++) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * (1.38 + j * 0.22), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Lanes.
+    [{ r: Rin, c: '#57f5ff', a: 0.38 }, { r: R, c: '#8f63ff', a: 0.44 }].forEach(function (l) {
+      ctx.strokeStyle = 'rgba(87,245,255,0.05)';
+      ctx.lineWidth = 16;
+      ctx.beginPath(); ctx.arc(cx, cy, l.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = l.c;
+      ctx.globalAlpha = l.a;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, l.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = l.c;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 15]);
+      ctx.beginPath(); ctx.arc(cx, cy, l.r + 12, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    });
+
+    // Asteroid gates.
+    var gates = [
+      { lane: R, ang: -2.3, w: 0.28 },
+      { lane: Rin, ang: -0.9, w: 0.24 },
+      { lane: R, ang: 1.15, w: 0.3 },
+      { lane: Rin, ang: 2.5, w: 0.22 }
+    ];
+    if (variant === 'icon') gates = gates.slice(0, 2);
+    gates.forEach(function (g) {
+      var band = R * 0.075;
+      var a1 = g.ang - g.w / 2, a2 = g.ang + g.w / 2;
+      var grad = ctx.createRadialGradient(cx, cy, g.lane - band, cx, cy, g.lane + band);
+      grad.addColorStop(0, 'rgba(10,8,24,0.98)');
+      grad.addColorStop(0.55, 'rgba(54,15,52,0.98)');
+      grad.addColorStop(1, 'rgba(255,79,163,0.25)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, g.lane + band, a1, a2);
+      ctx.arc(cx, cy, g.lane - band, a2, a1, true);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,155,210,0.85)';
+      ctx.lineWidth = Math.max(1, R * 0.006);
+      ctx.stroke();
+    });
+
+    // Stars / collectibles.
+    var orbAngles = [-2.85, -1.75, -0.35, 0.55, 1.75, 2.9];
+    orbAngles.forEach(function (a, idx) {
+      var lane = idx % 2 ? Rin : R;
+      var x = cx + Math.cos(a) * lane;
+      var y = cy + Math.sin(a) * lane;
+      var pulse = 0.7 + 0.3 * Math.sin(idx * 2.4);
+      var glow = ctx.createRadialGradient(x, y, 0, x, y, R * 0.09);
+      glow.addColorStop(0, 'rgba(255,255,255,0.85)');
+      glow.addColorStop(0.25, 'rgba(190,252,255,0.45)');
+      glow.addColorStop(1, 'rgba(87,245,255,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(x, y, R * 0.09, 0, Math.PI * 2); ctx.fill();
+      var z = Math.max(3, R * 0.018) * pulse;
+      ctx.fillStyle = '#eaffff';
+      ctx.beginPath();
+      ctx.moveTo(x, y - z * 1.8);
+      ctx.quadraticCurveTo(x + z * 0.28, y - z * 0.3, x + z * 1.8, y);
+      ctx.quadraticCurveTo(x + z * 0.28, y + z * 0.3, x, y + z * 1.8);
+      ctx.quadraticCurveTo(x - z * 0.28, y + z * 0.3, x - z * 1.8, y);
+      ctx.quadraticCurveTo(x - z * 0.28, y - z * 0.3, x, y - z * 1.8);
+      ctx.fill();
+    });
+
+    // Comet.
+    var ca = -0.42;
+    var cr = R;
+    var hx = cx + Math.cos(ca) * cr;
+    var hy = cy + Math.sin(ca) * cr;
+    var trail = [];
+    for (var t = 0; t < 34; t++) {
+      var aa = ca - t * 0.024;
+      trail.push({ x: cx + Math.cos(aa) * cr, y: cy + Math.sin(aa) * cr });
+    }
+    ctx.lineCap = 'round';
+    for (var k = 1; k < trail.length; k++) {
+      var f = 1 - k / trail.length;
+      ctx.strokeStyle = k % 2 ? '#ff9bd2' : '#7af7ff';
+      ctx.globalAlpha = f * 0.72;
+      ctx.lineWidth = Math.max(1, R * 0.012) + f * R * 0.025;
+      ctx.beginPath();
+      ctx.moveTo(trail[k - 1].x, trail[k - 1].y);
+      ctx.lineTo(trail[k].x, trail[k].y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    var hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, R * 0.16);
+    hg.addColorStop(0, 'rgba(255,255,255,0.95)');
+    hg.addColorStop(0.2, 'rgba(190,252,255,0.85)');
+    hg.addColorStop(0.55, 'rgba(87,245,255,0.3)');
+    hg.addColorStop(1, 'rgba(87,245,255,0)');
+    ctx.fillStyle = hg;
+    ctx.beginPath(); ctx.arc(hx, hy, R * 0.16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(hx, hy, Math.max(3, R * 0.02), 0, Math.PI * 2); ctx.fill();
+
+    // Pulsar.
+    var pulse = variant === 'icon' ? 1 : 0.55;
+    var coreR = R * 0.16;
+    var pg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.95);
+    pg.addColorStop(0, 'rgba(200,255,255,0.36)');
+    pg.addColorStop(0.3, 'rgba(87,245,255,0.16)');
+    pg.addColorStop(1, 'rgba(87,245,255,0)');
+    ctx.fillStyle = pg;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.95, 0, Math.PI * 2); ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.2);
+    for (var ray = 0; ray < 18; ray++) {
+      var ra = ray / 18 * Math.PI * 2;
+      var len = coreR * (1.1 + 0.35 * Math.sin(ray * 1.7 + 0.5));
+      ctx.strokeStyle = 'rgba(135,245,255,' + (0.08 + 0.08 * Math.sin(ray * 2.1)) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ra) * coreR * 0.9, Math.sin(ra) * coreR * 0.9);
+      ctx.lineTo(Math.cos(ra) * (coreR + len), Math.sin(ra) * (coreR + len));
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    var cg = ctx.createRadialGradient(cx - coreR * 0.2, cy - coreR * 0.2, 0, cx, cy, coreR);
+    cg.addColorStop(0, '#ffffff');
+    cg.addColorStop(0.35, '#e8ffff');
+    cg.addColorStop(0.72, 'rgba(87,245,255,0.95)');
+    cg.addColorStop(1, 'rgba(87,245,255,0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
+
+    ctx.strokeStyle = 'rgba(255,209,102,0.75)';
+    ctx.lineWidth = Math.max(2, R * 0.012);
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR * 2.25, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.35);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(200,230,255,0.12)';
+    ctx.lineWidth = Math.max(2, R * 0.012);
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR * 2.25, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Vignette.
+    var v = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+    v.addColorStop(0, 'rgba(0,0,0,0)');
+    v.addColorStop(1, 'rgba(0,0,0,0.55)');
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, W, H);
+  }
+  drawScene(document.querySelector('#icon canvas'), 'icon');
+  drawScene(document.querySelector('#cover canvas'), 'cover');
+  drawScene(document.querySelector('#hero canvas'), 'hero');
+})();
+</script>
+</body>
+</html>

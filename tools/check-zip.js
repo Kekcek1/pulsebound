@@ -1,0 +1,1 @@
+﻿const AdmZip=require('adm-zip');const fs=require('fs');const z=new AdmZip('../dist/pulsebound-1.0.0.zip');for(const e of z.getEntries())console.log(e.entryName, e.header.size);console.log(fs.readFileSync('../dist/SHA256.txt','utf8').trim());

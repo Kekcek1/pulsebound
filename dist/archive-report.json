@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "archive": "pulsebound-1.0.0.zip",
+  "bytes": 66925,
+  "uncompressedBytes": 314166,
+  "files": 10,
+  "sha256": "a867037f56cb93e088559e64e7a59f96eaad3a310fd859f1bcd5bda7f98f197c",
+  "entries": [
+    "assets/favicon.svg",
+    "css/style.css",
+    "index.html",
+    "js/audio.js",
+    "js/game.js",
+    "js/i18n.js",
+    "js/main.js",
+    "js/sdk.js",
+    "js/storage.js",
+    "js/ui.js"
+  ],
+  "builtAt": "2026-11-11T17:21:11.482Z"
+}

@@ -1,0 +1,1 @@
+﻿const puppeteer=require('puppeteer-core');(async()=>{const b=await puppeteer.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:'new',args:['--no-sandbox']});console.log(await b.version());console.log(await b.process().version());await b.close();})();
